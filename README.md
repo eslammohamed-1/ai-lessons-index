@@ -8,4 +8,4 @@
   [AI Docs Lessons](https://drive.google.com/drive/folders/1uS2jNgqRksbuaqIR3dFjLEmVBUM6YXuP)
   (مفتوح لأي حد معه اللينك).
 
-المحتوى: 55 درس مرقّم (01–55) + درسان استثنائيان (WebMCP، ومساعد الحصة اللايف في Moodle).
+المحتوى: 56 درس مرقّم (01–56) + درسان استثنائيان (WebMCP، ومساعد الحصة اللايف في Moodle).
