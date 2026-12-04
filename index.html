@@ -2,190 +2,66 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>فهرس دروس AI APIs</title>
-  <meta name="description" content="فهرس عربي لكل دروس سلسلة AI APIs: لينك الـ PDF، شرح قصير، طريقة الاستخدام، والخاصية الجديدة في كل درس.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg: #f3efe6;
-  --bg-2: #eae3d4;
-  --ink: #171410;
-  --muted: #5d574c;
-  --card: #fffdf8;
-  --line: #ddd3c1;
-  --accent: #0e5b4c;
-  --accent-soft: #e4f0eb;
-  --rust: #b44a1e;
-  --gold: #b8892a;
-  --code-bg: #1b2422;
-  --code-fg: #e8f0ea;
-  --shadow: 0 10px 30px rgba(23, 20, 16, .06);
-  --radius: 18px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background:
-    radial-gradient(1200px 400px at 100% -10%, #efe2c4 0%, transparent 55%),
-    radial-gradient(900px 500px at -10% 0%, #dce8e2 0%, transparent 50%),
-    var(--bg);
-  color: var(--ink);
-  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  line-height: 1.75;
-  font-size: 17px;
-}
-a { color: var(--accent); }
-.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
-.skip {
-  position: absolute; right: 12px; top: -40px; background: var(--ink); color: #fff;
-  padding: 8px 12px; border-radius: 8px; z-index: 20;
-}
-.skip:focus { top: 12px; }
-header {
-  padding: 48px 0 28px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255,255,255,.45), transparent);
-}
-.kicker {
-  display: inline-flex; gap: 8px; align-items: center;
-  color: var(--accent); font-weight: 600; letter-spacing: .02em; font-size: 14px;
-  background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
-}
-h1 { font-family: "Amiri", "IBM Plex Sans Arabic", serif; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.25; margin: 14px 0 10px; }
-.lead { max-width: 46rem; color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
-.meta-row { display: flex; flex-wrap: wrap; gap: 10px 16px; color: var(--muted); font-size: 14px; }
-.meta-row b { color: var(--ink); font-weight: 600; }
-.toolbar {
-  position: sticky; top: 0; z-index: 10;
-  background: rgba(243, 239, 230, .92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-}
-#q {
-  width: 100%;
-  font: inherit;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
-  outline: none;
-}
-#q:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,91,76,.15); }
-.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.toc a, .toc button {
-  font: inherit; text-decoration: none; color: var(--ink);
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 999px; padding: 5px 12px; font-size: 14px; cursor: pointer;
-}
-.toc a:hover, .toc button:hover { border-color: var(--accent); color: var(--accent); }
-.status { margin: 8px 0 0; font-size: 14px; color: var(--muted); min-height: 1.5em; }
-main { padding: 28px 0 80px; }
-.group { margin: 36px 0 16px; }
-.group h2 {
-  font-family: "Amiri", "IBM Plex Sans Arabic", serif;
-  font-size: 1.7rem; margin: 0 0 6px;
-}
-.group p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
-.cards { display: grid; gap: 16px; }
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 22px 18px;
-  box-shadow: var(--shadow);
-}
-.card.special { border-color: #e2c48a; background: linear-gradient(180deg, #fff8eb, var(--card) 40%); }
-.card-top { display: flex; gap: 14px; align-items: flex-start; }
-.num {
-  flex: 0 0 auto;
-  width: 52px; height: 52px;
-  display: grid; place-items: center;
-  border-radius: 16px;
-  background: var(--ink); color: #f7f1e4;
-  font-weight: 700; font-size: 1.05rem;
-  font-variant-numeric: tabular-nums;
-}
-.special-badge {
-  width: auto; padding: 0 10px; background: var(--gold); color: #fff;
-  font-size: 12px; font-weight: 700;
-}
-.head { min-width: 0; }
-h3 { margin: 0; font-size: 1.22rem; line-height: 1.4; }
-.title-link { color: inherit; text-decoration: none; }
-.title-link:hover { color: var(--accent); text-decoration: underline; }
-.title-link.missing { color: var(--muted); }
-.slug { margin: 2px 0 0; color: var(--muted); font-size: 13px; direction: ltr; text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; }
-dl { margin: 14px 0 0; display: grid; gap: 12px; }
-dt {
-  font-size: 12px; font-weight: 700; color: var(--accent);
-  letter-spacing: .04em; margin-bottom: 2px;
-}
-dd { margin: 0; }
-code {
-  display: block;
-  background: var(--code-bg); color: var(--code-fg);
-  padding: 10px 12px; border-radius: 12px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 13px; line-height: 1.55;
-  overflow-x: auto; white-space: pre-wrap; word-break: break-word;
-  text-align: left;
-}
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.btn {
-  display: inline-flex; align-items: center;
-  text-decoration: none; border-radius: 999px;
-  padding: 7px 13px; font-size: 14px; font-weight: 600;
-  border: 1px solid transparent;
-}
-.btn-pdf { background: var(--accent); color: #fff; }
-.btn-pdf:hover { filter: brightness(1.08); }
-.btn-code { background: var(--accent-soft); color: var(--accent); border-color: #c9ddd6; }
-.btn-code:hover { border-color: var(--accent); }
-.btn-missing { background: #f0e8dc; color: var(--muted); }
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0 40px; color: var(--muted); font-size: 14px;
-}
-footer a { color: var(--ink); }
-.hidden { display: none !important; }
-@media (min-width: 860px) {
-  .cards { grid-template-columns: 1fr 1fr; align-items: stretch; }
-  .card { display: flex; flex-direction: column; }
-  .actions { margin-top: auto; padding-top: 16px; }
-}
-</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>فهرس دروس AI APIs — إعداد إسلام محمد</title>
+  <meta name="description" content="إعداد إسلام محمد. فهرس عربي لكل دروس سلسلة AI APIs (Gemini أولًا): لينك الـ PDF، شرح قصير، طريقة الاستخدام، والخاصية الجديدة في كل درس.">
+  <meta name="theme-color" content="#070b1a">
+  <link rel="canonical" href="https://eslammohamed-1.github.io/ai-lessons-index/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="فهرس دروس AI APIs">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="فهرس دروس AI APIs — إعداد إسلام محمد">
+  <meta property="og:description" content="إعداد إسلام محمد. فهرس عربي لكل دروس سلسلة AI APIs (Gemini أولًا): لينك الـ PDF، شرح قصير، طريقة الاستخدام، والخاصية الجديدة في كل درس.">
+  <meta property="og:url" content="https://eslammohamed-1.github.io/ai-lessons-index/">
+  <meta property="og:image" content="https://eslammohamed-1.github.io/ai-lessons-index/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="فهرس دروس AI APIs — إعداد إسلام محمد">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="فهرس دروس AI APIs — إعداد إسلام محمد">
+  <meta name="twitter:description" content="إعداد إسلام محمد. فهرس عربي لكل دروس سلسلة AI APIs (Gemini أولًا): لينك الـ PDF، شرح قصير، طريقة الاستخدام، والخاصية الجديدة في كل درس.">
+  <meta name="twitter:image" content="https://eslammohamed-1.github.io/ai-lessons-index/assets/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b1a'/%3E%3Cpath d='M14 46c10 0 8-16 18-16s8-14 18-14' stroke='%23fbbf24' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='46' r='5' fill='%2338bdf8'/%3E%3Ccircle cx='50' cy='16' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip" href="#q">تعدّي للبحث</a>
-  <header>
-    <div class="wrap">
-      <span class="kicker">سلسلة AI APIs · Gemini أولًا</span>
-      <h1>فهرس الدروس</h1>
-      <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
-      <div class="meta-row">
-        <span><b>62</b> درس مرقّم (01–62)</span>
-        <span><b>2</b> دروس استثنائية</span>
-        <span>الإجمالي <b>64</b></span>
-        <span><a href="https://drive.google.com/drive/folders/1uS2jNgqRksbuaqIR3dFjLEmVBUM6YXuP" target="_blank" rel="noopener noreferrer">مجلد AI Docs Lessons على Drive</a></span>
-      </div>
+<a class="skip" href="#q">تخطّى إلى البحث</a>
+<div class="progress" id="progress"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">سلسلة AI APIs · Gemini أولًا · إعداد إسلام محمد</span>
+    <h1>فهرس <span class="grad">الدروس</span></h1>
+    <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
+    <div class="stats">
+      <div><b>62</b><span>درس مرقّم<br>01–62</span></div>
+      <div><b>2</b><span>دروس استثنائية</span></div>
+      <div><b>64</b><span>الإجمالي</span></div>
     </div>
-  </header>
-  <div class="toolbar">
-    <div class="wrap">
-      <label for="q" class="visually-hidden" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
-      <input id="q" type="search" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" autocomplete="off">
-      <nav class="toc" aria-label="أقسام الفهرس"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–62 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
-      <p class="status" id="status"></p>
+    <div class="hero-links">
+      <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
+      <a class="cta-ghost" href="https://drive.google.com/drive/folders/1uS2jNgqRksbuaqIR3dFjLEmVBUM6YXuP" target="_blank" rel="noopener noreferrer">مجلد AI Docs Lessons على Drive</a>
     </div>
   </div>
-  <main class="wrap">
-    <section class="group" id="g-basics"><h2>الأساسيات والأدوات</h2><p>الدروس 01–10</p><div class="cards">
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
+    <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–62 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <p class="status" id="status"></p>
+  </div>
+</div>
+
+<main class="wrap" id="journey">
+<section class="group" id="g-basics">
+  <h2>الأساسيات والأدوات</h2>
+  <p>الدروس 01–10</p>
+  <div class="cards">
 <article class="card" id="l01" data-search="01 Function Calling function-calling إزاي الموديل «يطلب» دالة من كودك… من غير ما يلمس الداتا بتاعتك أبدًا الموديل بيطلب ومش بينفّذ، ورحلة اللفتين" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">01</span>
@@ -201,8 +77,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/19S7SWXTSLCQKYJ5wnOAUXFkMtvVjGph4/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1dE5qVPlly7JPgwyvbUTf1mHPSvli6rz0/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l02" data-search="02 Structured Outputs structured-outputs إزاي تخلّي رد الموديل يطلع JSON على مقاس الفورم بتاعك… كل مرة الفرق بين «اطلب JSON» و«افرض schema»" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">02</span>
@@ -218,8 +92,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/12nRxYGHsC5HBVMaeb6tRfzXDPg7oeFO7/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1tggoXAA6PZsCoFqpZzMDEEJC9AjXrHtv/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l03" data-search="03 Reasoning (Thinking) reasoning الموديل بيفكّر قبل ما يرد… إمتى ده يستاهل، وبتدفع فيه كام، وإزاي متخنقوش التفكير توكنز مخفية بتدفعها، وبتاخد من ميزانية الرد" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">03</span>
@@ -235,8 +107,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1i8wq8UGgFBnBfKQ-2AMuuXNmSgXy7nj-/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1iG5zblxCqnCCQjdIgMKLB5kpcqXFVJ_J/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l04" data-search="04 Prompt Caching prompt-caching إزاي متدفعش سعر كامل على نفس الكلام الطويل اللي بتبعته في كل سؤال الكاش بيطابق بداية الطلب بالحرف" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">04</span>
@@ -252,8 +122,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1FKas29wexCfc8qSmOE3tDujg6PpIbAP6/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1eXHQhvZJCPWvYWwtWoENlZW1HuhX0bAY/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l05" data-search="05 Streaming streaming إزاي الرد يوصل للمستخدم كلمة كلمة وهو بيتكتب… بدل شاشة فاضية الـ stream سلسلة events مش رد واحد" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">05</span>
@@ -269,8 +137,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1nD1VS0DI1GI8u4wKNfLmyQzGoMIcTHuu/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1Big0UISCyAZctaUsglEqjoVHheclmSr8/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l06" data-search="06 Embeddings embeddings إزاي تحوّل الكلام لأرقام بتعبّر عن المعنى… وتدوّر بالمعنى مش بالكلمات الـ embedding عنوان في خريطة معنى، مش جواب" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">06</span>
@@ -286,8 +152,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Wl3_S16GloMZJHBBs9fKGerSSP1jqpcW/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1rXqE11NfAxjGFt3zgYuMLHmKxfvvj4PF/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l07" data-search="07 Vision vision إزاي تخلّي الموديل «يشوف» صورة ويطلّع منها بيانات مظبوطة الصورة block في input، مش API لوحده" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">07</span>
@@ -303,8 +167,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Q0dUq3xrXw5TfB98bKnIEnF6JbulpmFV/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1R4JnkUuI3wyO2OzkurbjX0tKMJ91HZ-g/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l08" data-search="08 Web Search web-search إزاي تخلّي الموديل يدوّر على جوجل بنفسه، ويقولك جاب الكلام منين google_search إذن للموديل، مش أمر" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">08</span>
@@ -320,8 +182,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/15i62W97r8JU7RkHc2p2iKcFG08d1q5NE/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1NB4GIGSeWAn4HnkOZBK6FC4MCqLP56vW/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l09" data-search="09 Batch API batch-api آلاف الطلبات في ملف واحد، بنص التمن، والرد ييجي بعدين Batch غير متزامن: تسلّم دلوقتي وتستلم بعدين" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">09</span>
@@ -337,8 +197,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/19w-3dK_8nTXt2vkFojrfgOyNRrYDcWLm/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1G8rRcAD3XEQmK0rTpF1RCR1ySZmCbxuu/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l10" data-search="10 Audio audio الموديل يسمع فويس نوت، ويفرّغها، ويرد عليها بصوت السمع موديل عادي، والكلام موديل TTS مخصوص" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">10</span>
@@ -354,7 +212,12 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1QQTQr9a1CHWpX0iXTUQs1_F6naGtt0Zb/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/19ysORd5VvHDz3cd3rCX6P9hkVbKr75fj/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-</div></section><section class="group" id="g-media"><h2>التوليد والإدارة</h2><p>الدروس 11–20</p><div class="cards">
+  </div>
+</section>
+<section class="group" id="g-media">
+  <h2>التوليد والإدارة</h2>
+  <p>الدروس 11–20</p>
+  <div class="cards">
 <article class="card" id="l11" data-search="11 Image Generation image-generation إزاي تخلّي Gemini يرسم صورة بالمقاس اللي عايزه، ويعدّلها بجملة الشكل (aspect_ratio، image_size) إعداد، مش كلام في الـ prompt" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">11</span>
@@ -370,8 +233,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1eE9b0WkudSQbGgnc8abqa8qc3Icf9vjl/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1PMK3Uo9Da1Cd4OVXxbKC-iVLVPUaR0Hi/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l12" data-search="12 Code Execution code-execution الموديل يكتب Python ويشغّله بنفسه، بدل ما يحسب «من دماغه» الأداة بتحوّل «تخمين» لـ «حساب» بكود حقيقي" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">12</span>
@@ -387,8 +248,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1nvExvt43CnHN4-cb2fHpghp0J_96SkuK/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1Yxj8EiUpCYeF_Mt7FW16qnrhi7m1LAPn/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l13" data-search="13 File Inputs file-inputs إزاي تبعت PDF وملفات كبيرة للموديل، وتسأل عليها كذا مرة من غير ما ترفعها كل مرة الفرق بين data (inline) وuri (Files API)" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">13</span>
@@ -404,8 +263,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/171FpRTJy2MQXn1UjR0Yy74Cf3EBw16-T/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/15Is4GebLPYpKjocF6KNvpdtFkBpkfieJ/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l14" data-search="14 Conversation State conversation-state إزاي البوت «يفتكر» اللي اتقال في المحادثة، ومين بالظبط اللي بيفتكر الموديل مش فاكر؛ التاريخ هو اللي بيتبعت أو بيتجاب" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">14</span>
@@ -421,8 +278,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1_Q_Tfl-Y101WCq5vKbv3c1TT7bgcw2gT/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1cAuz0a5gbf_eZoEEguUt3_n9SRzRU1bs/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l15" data-search="15 Token Counting token-counting إزاي تعرف الطلب هيكلّف كام قبل ما تبعته، وكلّف كام بالظبط بعد ما رجع فاهم خانات usage وإن التفكير بسعر الخرج" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">15</span>
@@ -438,8 +293,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1k_P7noamqM-91kMf7PcpIlHnoQsIaG89/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1LLrrM2hoj-OSgfM97Kopb414zqmad52d/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l16" data-search="16 Moderation &amp; Safety moderation-safety إزاي تخلّي الشات يرفض الضار من غير ما يقع، ومن غير ما يظلم العميل العادي فاهم safety_settings: فئة + حد، والافتراضي Off" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">16</span>
@@ -455,8 +308,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1YnUEtKnAyFDI2nGafTRtSoIg39DOjt5q/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1wX0ALRajqHYZqwSQDHgFcsCirdg3HWSp/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l17" data-search="17 Sampling Parameters sampling-parameters الزراير اللي كانت بتتحكم في عشوائية الموديل، وإيه اللي اتلغى منها، وإزاي تثبّت الرد من غيرها temperature وtop_p وtop_k اتلغوا من Gemini 3.6" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">17</span>
@@ -472,8 +323,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Qa--1PTxAp4GxlqEzDgdza2Z6rG_z4hc/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1E7tPbTGYvHuLelB-3oRaqJMQ7nJgtWxV/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l18" data-search="18 Logprobs logprobs تشوف الموديل كان متأكد قد إيه من كل كلمة كتبها، وتبني على ده قرار حقيقي فاهم يعني إيه logprob، وتحوّله لاحتمال بـ math.exp" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">18</span>
@@ -489,8 +338,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Sx59wVUQS1wlGL02yHLS-5aKfuyZuOlY/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1AQyHR5avlAxMCDhIM4xoO72oTacPn_Uf/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l19" data-search="19 Fine-tuning fine-tuning إمتى تدرّب نسخة خاصة من الموديل، وإيه وضع الـ fine-tuning النهارده، وإزاي تعمله لو لازم الـ Gemini API مفيهوش fine-tuning، وفين متاح" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">19</span>
@@ -506,8 +353,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1cZBMheKP7grug0TtcWzjMMVrXgPKXb3A/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1rxK9pkUuyna-7jTuXJAV2K8b9Q-ro0aD/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l20" data-search="20 Rate Limits &amp; Retries rate-limits-retries لما الـ API يقولك «استنى»: تعيد إمتى، تستنى قد إيه، وإمتى توقف خالص فاهم RPM وTPM وRPD وحد الصرف، وإنها على المشروع" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">20</span>
@@ -523,7 +368,12 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1gtY9KN9HyKtR5_xcm6DlrmwZeNI-fDwG/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1eltEF3X9LGph4xNTDTZYhAi59w9tz1Ss/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-</div></section><section class="group" id="g-search"><h2>البحث والـ Live والوكلاء</h2><p>الدروس 21–30</p><div class="cards">
+  </div>
+</section>
+<section class="group" id="g-search">
+  <h2>البحث والـ Live والوكلاء</h2>
+  <p>الدروس 21–30</p>
+  <div class="cards">
 <article class="card" id="l21" data-search="21 File Search file-search إزاي الموديل يدوّر في ملفاتك… من غير ما تحشر المكتبة كلها في السؤال فاهم رحلة السؤال: من الفهرسة لحد المصدر" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">21</span>
@@ -539,8 +389,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/18ieY7vsgviZeM-F-nD4gQ8VVsZKIlmwr/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1aURM52EwcOrWf75_Bwe_d_eG8LVDsjfR/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l22" data-search="22 URL Context url-context إزاي تخلّي الموديل يفتح اللينك بجد ويقراه… بدل ما يخمّن اللي فيه فاهم رحلة اللينك: من سؤالك لحد الـ status والمصدر" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">22</span>
@@ -556,8 +404,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1a3FNI9faiCZrQCJ54Wftn4eqD23zLV9v/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1dfMm9bMwi9JheKiS2Yw87kJDx40izfGF/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l23" data-search="23 System Instructions system-instructions إزاي تدّي البوت شخصية وقواعد ثابتة… ومتخلّيهوش «ينسى نفسه» في اللفة التانية الفرق بين قواعدك (system_instruction) وكلام العميل (input)" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">23</span>
@@ -573,8 +419,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1rkMtQMHaHv7Zq7EixC0u5JkJsYibHHaq/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1P8VZuVIPlkC_O4oNhCTStnfSToEQEEmg/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l24" data-search="24 Video Understanding video-understanding إزاي تسأل فيديو ساعتين عن لحظة واحدة… من غير ما تدفع تمن الساعتين الموديل مش بيتفرّج زيك: بيشوف صور + صوت + وقت" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">24</span>
@@ -590,8 +434,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1uZaefreeidOtdGPRsue_VwuKQVhnHtS_/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1FfEr2ZY-FoTWHLAkiE6RBJyU-I0L5A73/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l25" data-search="25 Grounding with Google Maps maps-grounding إزاي الموديل يرشّح أماكن حقيقية قريبة منك… بمصدر لكل مكان الموديل مش عارف إنت فين، والمكان بيوصله من رقمين بس" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">25</span>
@@ -607,8 +449,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/16Wen4JFuenob3S-ZfSsKC3D41aD9C7NC/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/12FX5G8_g3JXoBvcqMsYmiMMr2Vakv97i/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l26" data-search="26 Deep Research Agent deep-research لما السؤال محتاج باحث يقعد عليه ربع ساعة… مش رد في ثانيتين الفرق بين إنك تكلّم موديل وإنك تشغّل إيجنت بيخطط ويدوّر لوحده" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">26</span>
@@ -624,8 +464,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/18N95hvM7dz6RAJj1kmttcl9J3FE_W51_/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1M_yfmfkVwlQo38zYGZiA41Sp-xjg-zNv/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l27" data-search="27 Video Generation video-generation من جملة مكتوبة لفيديو بصوت… وبعدين «نفس الفيديو بس بالليل» الـ prompt في الفيديو سيناريو: كاميرا ومكان وإضاءة وصوت" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">27</span>
@@ -641,8 +479,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1GF33GdB0SjQFHOT061yjd5GqL8bYe9yx/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1PjlWYbo5EOufmDHFj_HIMLX76937a3k5/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l28" data-search="28 Webhooks webhooks بطّل تسأل «خلصت؟» كل شوية… خلّي Gemini هو اللي يخبط عليك الفرق بين polling (إنت تسأل) وwebhook (هو يبلّغ)" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">28</span>
@@ -658,8 +494,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1PVWnPkI9TytQJ6z3PBnxzZAzE1S7VEyj/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1Ib6c4zkGiixzXy0LLskBDtBA_e5zdw72/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l29" data-search="29 Live API live-api مكالمة صوت حقيقية مع Gemini: تتكلم، يرد بصوته فورًا، وتقاطعه عادي الفرق بين طلب ورد وخط مفتوح (WebSocket) بيعدّي عليه الصوت في الاتجاهين" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">29</span>
@@ -675,8 +509,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1j__UK14NhZ0FAicyrU9WzV6JyLF9fwd_/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1rMHtNTbcUoJo0kRiz4YoYvhLRN9C0tBU/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l30" data-search="30 Computer Use computer-use Gemini يشوف الشاشة ويقترح الضغطة… وكودك هو اللي ينفّذ Computer Use لفّة: صورة ← اقتراح أكشن ← تنفيذ عندك ← صورة جديدة" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">30</span>
@@ -692,7 +524,12 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Je737ULLZTDlHOA0ohQDyHOGmy-rGNts/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1VnL60DGGKUz21TYa6s0d8tq-N5FVq5-8/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-</div></section><section class="group" id="g-audio"><h2>الصوت والموسيقى والإعدادات</h2><p>الدروس 31–40</p><div class="cards">
+  </div>
+</section>
+<section class="group" id="g-audio">
+  <h2>الصوت والموسيقى والإعدادات</h2>
+  <p>الدروس 31–40</p>
+  <div class="cards">
 <article class="card" id="l31" data-search="31 Music Generation music-generation وصف بالكلام… يرجعلك MP3 فيه موسيقى وغُنا وكلمات Lyria طلب واحد = تراك كامل: مفيش «عدّل اللي فات»، كل مرة توليدة جديدة" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">31</span>
@@ -708,8 +545,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1EjKEdsQ-ExYedCzJ0auUyk937itj5La3/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1SyvWgjS-0islRk1q9Pt-lovR6dWmfslN/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l32" data-search="32 Decisions API decisions-api الموديل مش بيكتب… بيقيس: آه/لأ، اختيار، أو درجة، وجنبها نسبة الـ Decisions API بيرجّع أرقام مش كلام: احتمال calibrated لكل سؤال، وصفر توكنز خارجة" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">32</span>
@@ -725,8 +560,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1DOZ7-5ary515F28yOO2_YLAB3sXfWiEB/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1xhHi_nYWQ9YBrBgkHyy9O1cEyZNrseyf/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l33" data-search="33 Managed Agents managed-agents agent جاهز: صندوق Linux عند Google، وموديل بيشتغل لحد ما المهمة تخلص الفرق بين موديل بيرد وagent بيشتغل جوه صندوق، بطلب واحد" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">33</span>
@@ -742,8 +575,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1NmmauZ1BjRtcykWEUUhEsZzZ_sDisR0X/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1MjyD3sjneImA-8ngpUJNIWcS5-SKmuTW/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l34" data-search="34 Long Decode long-decode لما الإجابة محتاجة أكتر من 64K توكن: الموديل يكمّل في hops لحد ما يخلص ليه الرد الواحد بيقف عند 65,536، وإزاي الـ hops بتكمّله لحد مليون" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">34</span>
@@ -759,8 +590,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1XwB5gDkrSPlHDH5XcZkIBNCit3fEYKbK/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/10QprpdL-rrPK0AgkyTgiVCiZ_k6kMYl9/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l35" data-search="35 Voice Design voice-design اوصف الصوت بالكلام مرة، وخد ID تستخدمه في كل حلقة بنفس الشخصية الفرق بين هوية الصوت (تصميم مرة) وإحساسه (style كل طلب)" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">35</span>
@@ -776,8 +605,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1vGmcPx4zDlyeuYYSxlHEHjp0GpEc46-9/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1419QdlIoQhlpatyjwHADuEi2_pzIevRL/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l36" data-search="36 Service Tiers service-tiers نفس الموديل ونفس الجودة: إنت بتختار مكانك في الطابور، وبتدفع على قده service_tier بيغيّر الطابور والسعر، مش الموديل" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">36</span>
@@ -793,8 +620,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/18vcnbPG2PX347mi43ORUsjqaKt6sl2ah/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1eweoDIrcf9LnPOlRUM6C_tRkA-QfEbYk/view" target="_blank" rel="noopener noreferrer">مصدر الدرس</a></div>
 </article>
-
-
 <article class="card" id="l37" data-search="37 Media Resolution media-resolution كل صورة بتصرف توكنز: إنت اللي بتقرر تشوفها بالتفصيل ولا بنظرة سريعة resolution بيحدد سقف التوكنز لكل صورة، مش حجم الملف" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">37</span>
@@ -810,8 +635,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1XD3G5edvWbA_fgOVPbQh5-P468XCFO8p/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1x3AkdxgF8ayK4KfULB_pIvQJUwhseFaq/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l38" data-search="38 Audio Transcription audio-transcription من تسجيل اجتماع لمحضر: كل كلمة بصاحبها ووقتها الفرق بين تفريغ بموديل متخصص و«قول للموديل فرّغ»" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">38</span>
@@ -827,8 +650,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1D0Lg7adG5LeIjnAkEzTgptehn0_A2KTx/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1Yp4M6X00Irc97iHP6RJZXeppl8cUq8G_/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l39" data-search="39 Tool Combination tool-combination بحث جوجل ودالتك في نفس الطلب: الموديل يدوّر، وبعدين يطلب الأكشن فاهم إمتى سؤال واحد محتاج أداة جاهزة + دالة بتاعتك مع بعض" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">39</span>
@@ -844,8 +665,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1glTu2MSy1jHjw87YTPqZ9aroHwp9UC95/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1nDL3mDy2dkV9tx8u6xEeOKaLnUbO8Zvl/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l40" data-search="40 Ephemeral Tokens ephemeral-tokens المتصفح يكلّم Gemini Live بالصوت مباشرة، ومفتاحك عمره ما يخرج من السيرفر ليه الـ API key عمره ما يدخل المتصفح، وإيه البديل" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">40</span>
@@ -861,7 +680,12 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1RX1quNl3jj2QL-4pDN7Xqa6rg9FZNfzt/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1fRmjkJmooM3G6LGXonwnmwmOa78VaFWa/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-</div></section><section class="group" id="g-advanced"><h2>الـ Realtime والوكلاء المتقدمة</h2><p>الدروس 41–62</p><div class="cards">
+  </div>
+</section>
+<section class="group" id="g-advanced">
+  <h2>الـ Realtime والوكلاء المتقدمة</h2>
+  <p>الدروس 41–62</p>
+  <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">41</span>
@@ -877,8 +701,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1bCul4K5lbKWH2gpLTFCePLjoMNzFFf1W/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1NnR4p4-K_CY1qLtpWPsy5KfqCu4SORbF/view" target="_blank" rel="noopener noreferrer">مصدر الدرس</a></div>
 </article>
-
-
 <article class="card" id="l42" data-search="42 Lyria RealTime lyria-realtime موسيقى بتتولد لايف ومبتخلصش، وإنت بتوجّهها وهي شغالة زي الـ DJ ليه «تراكات جاهزة» مش كفاية للعبة، وإزاي الموسيقى بتبقى stream بيتوجّه" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">42</span>
@@ -894,8 +716,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1GXFRE1MADh2f2d5B49atB4xFwNFAfCKI/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1H6dJymddu07v90_FLk8aeI6hQ4HvViYU/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l43" data-search="43 Voice Replication voice-replication تنسخ صوت شخص حقيقي من 20 ثانية… بس بموافقته المسجّلة بصوته ليه النسخ محتاج تسجيلين، وإيه اللي بوابة التحقق بتشوفه" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">43</span>
@@ -911,8 +731,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1fSfWolz0xp194_FdUZugqP9D6qw-SIhF/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1GJbYfjNWxupOCef6NGPm1anYjHjeVSEI/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l44" data-search="44 Live Session Management live-session-management مكالمة صوت ساعة كاملة… والخط بيقع كل 10 دقايق والموديل لسه فاكرك الفرق بين الخط (الاتصال) والجلسة (الذاكرة)، وحد كل واحد" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">44</span>
@@ -928,8 +746,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1nBKk6bAMGplosNP2WBias46H9NsgPSue/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1UXVo7Mlv851vVXagIq_rYM8qvZKyoAXW/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l45" data-search="45 Spatial Reasoning spatial-reasoning الموديل يشاور على الحاجة في الصورة… وإنت تحوّل الإشارة لمكان حقيقي ليه الروبوت محتاج نقطة مش وصف، وإمتى ده يفرق" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">45</span>
@@ -945,8 +761,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1AGERYtXWlIoBvnX_ry4-AFThT293lOn9/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1TnkZdF-Th-9dvWheD-gOQgi5NsQP41Xz/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l46" data-search="46 Agent Credentials agent-credentials الـ agent يكلّم GitHub وSlack بمفاتيحك… من غير ما يشوف ولا مفتاح ليه المفتاح مايدخلش الـ sandbox أصلًا، ومين اللي بيحطه" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">46</span>
@@ -962,8 +776,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/14M3KzU4_6jRc7UDgNfRtVi_pOPKlKZ07/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/11wC74_UI8mQuDm7meYd0GUCXfF5wiaYn/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l47" data-search="47 Agent Hooks agent-hooks بوّاب جوه الـ sandbox بيوقّف الأمر الخطر قبل ما يتنفذ… ودفتر بيسجّل كل أداة بعدها فاهم إمتى الـ hook بيشتغل، وإيه اللي يقدر يمنعه وإيه لأ" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">47</span>
@@ -979,8 +791,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1Q-yyv7z-OFGrhbkZ6Ptj0-HypDlmD6C7/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1K_XgaRIzIAB2DWG6CSaegPKQwkYFnUHa/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l48" data-search="48 Custom Agents custom-agents احفظ الـ agent مرة واحدة بقواعده ومهاراته… وناديه باسمه من أي مكان الفرق بين القواعد (AGENTS.md) والمهارة (SKILL.md)" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">48</span>
@@ -996,8 +806,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1sefPXL67jV4By0iIgpg7HvWzh8DsC2th/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/141c1CAoAoZ6-bYMXQy8vr5bDXI4yhBZJ/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l49" data-search="49 Document Slicing document-slicing ابعت للموديل الصفحات والشيتات اللي محتاجها بس… وادفع عليها بس الفرق بين الطبقات: page_image وpage_text، وdata وformulas وvisual" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">49</span>
@@ -1013,8 +821,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1qluHs8D_dTIaxg2jfCRlXcn_bdLMwOHU/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1_qNthsSLeCGeRkNTL6E3sPBRphTH-W7N/view" target="_blank" rel="noopener noreferrer">مصدر الدرس</a></div>
 </article>
-
-
 <article class="card" id="l50" data-search="50 Tool Retrieval tool-retrieval مكتبة أدوات كبيرة… والموديل يفتح نشرة الأداة اللي محتاجها بس الفرق بين أداة متعرّفة وschema متحمّلة، وإيه اللي بيتحسب منهم" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">50</span>
@@ -1030,8 +836,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1I7wX_TMNwZ_pYHeFZCLFqGcMMDX5LE4h/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1xrq7n23trq2cLSuYSkr4H330Kpuks_b3/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l51" data-search="51 Interactive Worlds interactive-worlds عالم بيترسم قدامك وإنت ماشي فيه… بالكيبورد وبالكلام الفرق بين كليب بيترندر وجلسة عالم حي بتسوقها لحظة بلحظة" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">51</span>
@@ -1047,8 +851,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/193IpjdmqV8DhlAwwOW4rY-hxj8ilkQJ5/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1fPZL7mI-CkWMClmUWhRZsXU9dCtagh4P/view" target="_blank" rel="noopener noreferrer">مصدر الدرس</a></div>
 </article>
-
-
 <article class="card" id="l52" data-search="52 Multimodal Function Responses multimodal-function-responses الأداة ترجّع الصورة نفسها للموديل، مش لينك ولا وصف ليه لينك في نص مش زي صورة في بلوك، حتى لو الاتنين «نفس الصورة»" data-group="">
   <div class="card-top">
     <span class="num" aria-hidden="true">52</span>
@@ -1064,8 +866,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1MefC2I8NKFIdCvhDIZAqMuRw9TL-54qy/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1Dt5gAzD2hWRay4E2odxm4nnHA9QVmoCb/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
-
 <article class="card" id="l53" data-search="53 Long Context Many-Shot long-context بنك أسئلتك كله في البرومبت بدل تلات أمثلة مئات الأمثلة many-shot count_tokens الشباك المشترك 1,048,576 الطلب في الآخر">
   <div class="card-top">
     <span class="num" aria-hidden="true">53</span>
@@ -1081,7 +881,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/17wq901-Fnk1UXg-XWbk7cU3ZacBrGemL/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1fW5G80jgcKDJKRKp7y-OG9rceekchjpV/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
 <article class="card" id="l54" data-search="54 Agentic Vision agentic-vision الموديل يقص ويكبّر ويعدّ بكود بدل نظرة وتخمين code_execution code_execution_call crop zoom بابل شيت صور">
   <div class="card-top">
     <span class="num" aria-hidden="true">54</span>
@@ -1097,7 +896,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1iH_nPe3M55akQunx5fGcBPPmChU8DaPv/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1klRY15oI_63W_dasvbccF5VwhuoVuZFK/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-
 <article class="card" id="l55" data-search="55 Live Thinking Live Extended Thinking live-thinking gemini-3.8-live-extended-thinking المساعد الصوتي يفكّر ويستنى الأداة وهو بيتكلم NON_BLOCKING interaction_status IDLE turn_complete thinking_level filler حصة لايف Moodle">
   <div class="card-top">
     <span class="num" aria-hidden="true">55</span>
@@ -1218,7 +1016,14 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1JkrfAmynHvHHae5yFsdq5w-23VPY4gA5/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1OTRZQvd5yPdfBTb3UjGOTiHH11WM5_qY/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
 </article>
-</div></section><section class="group" id="g-special"><h2>دروس استثنائية</h2><p>مش من السلسلة المرقّمة، ولكل واحد فولدر لوحده.</p><div class="cards">
+<!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
+
+  </div>
+</section>
+<section class="group" id="g-special">
+  <h2>دروس استثنائية</h2>
+  <p>مش من السلسلة المرقّمة، ولكل واحد فولدر لوحده.</p>
+  <div class="cards">
 <article class="card special" id="special-webmcp" data-search="استثنائي WebMCP موقعك نفسه يقدّم أدوات للـ AI agent اللي في المتصفح، بدل ما يتفرج على الشاشة ويخمّن. صفحتك بتبقى MCP server جوه التاب: أدوات JavaScript بتشتغل بـ session المستخدم وقدام عينه.">
   <div class="card-top">
     <span class="num special-badge" aria-hidden="true">استثنائي</span>
@@ -1234,8 +1039,6 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1BYV6_zc-COQJCfSBLDb1ZP9YCEAkAC0F/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/12zuic65gAHRIpTtkrHnfDcfJtGPwOiZy/view" target="_blank" rel="noopener noreferrer">ملف التجربة</a></div>
 </article>
-
-
 <article class="card special" id="special-live-class" data-search="استثنائي مساعد الحصة اللايف في Moodle وإنت بتشرح حصة BigBlueButton، الطلبة بيسألوا في بلوك جنب الصفحة، والمساعد بيرد من كلامك في آخر 10 دقايق ومن صفحات الكورس بس، ومع كل معلومة مصدرها. بلوك Moodle صغير + خدمة Python (أحسن من core_ai لوحده للشات ده)، والموديل مقيد بالمنهج والحصة.">
   <div class="card-top">
     <span class="num special-badge" aria-hidden="true">استثنائي</span>
@@ -1251,42 +1054,19 @@ footer a { color: var(--ink); }
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/19-pyXXg0ymdL-Z4Giw01AoaiCqO_WZ3-/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1W2S48OxzttXLWmGdQLSboV_EYlCXVcuR/view" target="_blank" rel="noopener noreferrer">خدمة Python</a><a class="btn btn-code" href="https://drive.google.com/file/d/1diFh22Rrm4mkiRx4efaaDhHHdPHlZJux/view" target="_blank" rel="noopener noreferrer">بلوك Moodle (zip)</a></div>
 </article>
-</div></section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <p>الشرح وطريقة الاستخدام والخاصية الجديدة متاخدين من نص كل درس نفسه، مش من برّه.</p>
-      <p>الدروس 36، 41، 49، 51 معندهاش ملف الكود التشغيلي المختصر على Drive، فاتحط لينك ملف مصدر الدرس.</p>
-      <p>اللنيكات بتفتح ملفات Google Drive (المجلد مفتوح لأي حد معه اللينك). الصفحة دي فهرس فقط، والكتب الأصلية على Drive.</p>
-    </div>
-  </footer>
-  <script>
-(function () {
-  const q = document.getElementById('q');
-  const status = document.getElementById('status');
-  const cards = [...document.querySelectorAll('.card')];
-  const groups = [...document.querySelectorAll('.group')];
-  const total = cards.length;
-  function norm(s) { return (s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
-  function filter() {
-    const term = norm(q.value.trim());
-    let shown = 0;
-    cards.forEach((card) => {
-      const ok = !term || norm(card.dataset.search).includes(term) || norm(card.textContent).includes(term);
-      card.classList.toggle('hidden', !ok);
-      if (ok) shown += 1;
-    });
-    groups.forEach((g) => {
-      const any = [...g.querySelectorAll('.card')].some((c) => !c.classList.contains('hidden'));
-      g.classList.toggle('hidden', !any);
-    });
-    if (!term) status.textContent = total + ' درس في الفهرس.';
-    else if (shown === 0) status.textContent = 'مفيش درس مطابق للكلمة دي.';
-    else status.textContent = shown + ' من ' + total + ' درس.';
-  }
-  q.addEventListener('input', filter);
-  filter();
-})();
-</script>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>فهرس دروس AI APIs · إعداد <b>إسلام محمد</b></p>
+    <p>الشرح وطريقة الاستخدام والخاصية الجديدة متاخدين من نص كل درس نفسه، مش من برّه.</p>
+    <p>الدروس 36، 41، 49، 51 معندهاش ملف الكود التشغيلي المختصر على Drive، فاتحط لينك ملف مصدر الدرس.</p>
+    <p>اللنيكات بتفتح ملفات Google Drive (المجلد مفتوح لأي حد معه اللينك). الصفحة دي فهرس فقط، والكتب الأصلية على Drive.</p>
+    <p><a href="https://github.com/eslammohamed-1/ai-lessons-index" target="_blank" rel="noopener">الكود على GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
 </body>
 </html>
