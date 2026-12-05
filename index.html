@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>62</b><span>درس مرقّم<br>01–62</span></div>
+      <div><b>63</b><span>درس مرقّم<br>01–63</span></div>
       <div><b>2</b><span>دروس استثنائية</span></div>
-      <div><b>64</b><span>الإجمالي</span></div>
+      <div><b>65</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–62 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–63 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -684,7 +684,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–62</p>
+  <p>الدروس 41–63</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1015,6 +1015,24 @@
     <div><dt>الجديد فيه</dt><dd>خطوة system_input (Preview من 3 ديسمبر 2026، v1beta، Gemini 4 بس) قبل user_input على طول، وadded_tools / removed_tools لأدوات function، ونفس tools وsystem_instruction كل لفة عشان الكاش (غيّرتهم = كاش مكسور، وشلت أداة من tools = 400)؛ وتمرين بلاغ من زميل (أداة اتشالت من غير قاعدة نص + tools فاضية في اللفة اللي بعدها) حله diff، وجدول التكلفة والحدود بمصدر رسمي لكل رقم، ومقارنة OpenAI (رسالة developer + allowed_tools) وOpenRouter (مفيش خطوة مقابلة)، والخطوة 10 في مشروع «مساعد مذاكرة لطلاب إسلام»</dd></div>
   </dl>
   <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1JkrfAmynHvHHae5yFsdq5w-23VPY4gA5/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a><a class="btn btn-code" href="https://drive.google.com/file/d/1OTRZQvd5yPdfBTb3UjGOTiHH11WM5_qY/view" target="_blank" rel="noopener noreferrer">ملف الكود</a></div>
+</article>
+<article class="card" id="l63" data-search="63 Proactive Video proactive-video proactive_video proactive_audio ProactivityConfig gemini-4-live Live API turn_coverage context_window_compression sliding_window send_realtime_input video frames كاميرا فيديو بيتكلم لوحده ورقة المنطق فلسفة مساعد مذاكرة">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">63</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/19hJiDRcQkg224Kt1EFHEJVZbFJYFNG0E/view" target="_blank" rel="noopener noreferrer">63 · Proactive Video</a></h3>
+      <p class="slug">proactive-video</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>إزاي تخلّي موديل الـ Live يتفرج على الكاميرا ويتكلم لوحده لما يشوف حاجة تستاهل (زي طالبة أولى ثانوي بتحل ورقة منطق قدام الكاميرا: ساكت وهي ماشية صح، ويعلّق أول ما تغلط) من غير ما تسأله كل شوية: الرحلة من الفريم لحد التعليق، وإمتى proactive video وإمتى تسأله بنفسك كل كام ثانية</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">config = types.LiveConnectConfig(response_modalities=["AUDIO"], proactivity=types.ProactivityConfig(proactive_audio=True, proactive_video=True), context_window_compression=types.ContextWindowCompressionConfig(sliding_window=types.SlidingWindow()))  then  async with client.aio.live.connect(model="gemini-4-live", config=config) as session: await session.send_realtime_input(video=types.Blob(data=jpg, mime_type="image/jpeg"))</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>proactive_video في ProactivityConfig (Preview من 2 ديسمبر 2026، v1beta، gemini-4-live بس، ومحتاج proactive_audio وturn_coverage بيشمل الفيديو)، وفريم واحد في الثانية بالكتير، وجلسة صوت + فيديو بتقف بعد دقيقتين من غير sliding_window، وreceive() بتقف آخر كل دور فلازم while True؛ وتمرين بلاغ من زميلة (المساعد علّق مرة واحدة وسكت، والجلسة اتقفلت بعد دقيقتين) حله diff، وجدول التكلفة والحدود بمصدر رسمي لكل رقم، ومقارنة OpenAI (Realtime بيقبل صور بس من غير وضع proactive) وOpenRouter (مفيش Live API)، والخطوة 11 في مشروع «مساعد مذاكرة لطلاب إسلام»</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/19hJiDRcQkg224Kt1EFHEJVZbFJYFNG0E/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/16jJN7fvh9ASksnhSOiAOE8IZxc_ABkJu/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
 
