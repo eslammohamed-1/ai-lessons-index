@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>64</b><span>درس مرقّم<br>01–64</span></div>
+      <div><b>65</b><span>درس مرقّم<br>01–65</span></div>
       <div><b>2</b><span>دروس استثنائية</span></div>
-      <div><b>66</b><span>الإجمالي</span></div>
+      <div><b>67</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–64 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–65 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -684,7 +684,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–64</p>
+  <p>الدروس 41–65</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1050,6 +1050,24 @@
   <div class="actions">
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1mbxb6Hn9FnIAfkVTv2ClJWTWKDoeIG8_/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1pYw5s-OXx7I0qqQvW2g9_tIC79I-WC2z/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
+</article>
+<article class="card" id="l65" data-search="65 Review مراجعة 59–64 review-mcp-instructions-live spaced review Remote MCP mcp_server system_input Mid-conversation Instructions previous_interaction_id interaction-scoped tools system_instruction mcp_server_tool_call Proactive Video Live Context Updates send_context_update اشرحلي وبعدين امتحنّي بنك نجوى فلسفة مساعد مذاكرة">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">65</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1Dw-JrzFaQo0_3Bx_8yCYbfQdZhKIIknk/view" target="_blank" rel="noopener noreferrer">65 · Review: 59–64</a></h3>
+      <p class="slug">review-mcp-instructions-live</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>تاني درس مراجعة: كارت لكل درس من 59 و61–64 (الفكرة + السطر + الفخ + اللي اتغيّر في الدوكس)، وبرنامج واحد بيجمع Remote MCP (61) وsystem_input (62): طالب فلسفة أولى ثانوي يقول «اشرحلي الاستقراء والاستنباط» من بنك نجوى، وبعدين «امتحنّي» في نفس المحادثة، وإيه اللي بيتورّث بين اللفات وإيه اللي لأ</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">TALK = dict(model="gemini-4-hydrogen", tools=[BANK], system_instruction=RULES)  …  quiz = client.interactions.create(**TALK, previous_interaction_id=first.id, input=[EXAM, ASK])</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>previous_interaction_id بيشيل التاريخ بس: tools وsystem_instruction لازم يتبعتوا كل لفة (وكمان عشان الكاش)، والدليل mcp_server_tool_call في steps اللفة نفسها؛ وكروت مراجعة فيها الجديد (كاش Gemini 4 الضمني على SSD لحد 12 ساعة)، وشجرة قرار، و4 أسئلة مخلوطة، وتمرين بلاغ من زميلة (فصحى + سؤال مش من البنك ومفيش تحذير) حله diff، ومقارنة OpenAI (mcp + رسالة developer) وOpenRouter (مفيش MCP مستضاف)، والخطوة 13 في مشروع «مساعد مذاكرة لطلاب إسلام» (11 + 12 في جلسة Live واحدة)، وgoogle-genai 3.8.0</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1Dw-JrzFaQo0_3Bx_8yCYbfQdZhKIIknk/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1Ahaq137LMCMw7euxug1pUfE2l5oJwe2D/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
