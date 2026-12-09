@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>65</b><span>درس مرقّم<br>01–65</span></div>
+      <div><b>66</b><span>درس مرقّم<br>01–66</span></div>
       <div><b>2</b><span>دروس استثنائية</span></div>
-      <div><b>67</b><span>الإجمالي</span></div>
+      <div><b>68</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–65 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–66 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -684,7 +684,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–65</p>
+  <p>الدروس 41–66</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1068,6 +1068,24 @@
   <div class="actions">
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1Dw-JrzFaQo0_3Bx_8yCYbfQdZhKIIknk/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1Ahaq137LMCMw7euxug1pUfE2l5oJwe2D/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
+</article>
+<article class="card" id="l66" data-search="66 Layered SVG Generation svg-layering svg_layering image_config task gemini-nano-banana-3 v1beta steps mime_type output_image text g SVG بطبقات صفحة نشاط أطفال كتب أنشطة يلا نلوّن خريطة مفهوم concept مساعد مذاكرة">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">66</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1AFg3XWpsb0G5bySuMEl1vjGoNjwNGqh1/view" target="_blank" rel="noopener noreferrer">66 · Layered SVG Generation</a></h3>
+      <p class="slug">svg-layering</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>إزاي Nano Banana 3 (GA يوم 8 ديسمبر 2026) يطلّع صفحة نشاط أطفال كملف SVG بطبقات: عنصر <code dir="ltr">&lt;text&gt;</code> للعنوان ومجموعات <code dir="ltr">&lt;g&gt;</code> للرسمة، ومعاه معاينة PNG في نفس الرد، بـ <code dir="ltr">generation_config={"image_config": {"task": "svg_layering"}}</code> على v1beta؛ وليه الرد فيه ملفين ولازم تلف على steps وتفحص mime_type بدل output_image</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">page = client.interactions.create(model="gemini-nano-banana-3", input=PROMPT, generation_config={"image_config": {"task": "svg_layering"}})  …  is_svg = "svg" in str(item.mime_type or "")</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>الطلب واحد والرد ملفين (SVG + معاينة PNG)، وoutput_image بترجّع آخر صورة بس؛ single-turn بس (مفيش previous_interaction_id)، من غير أدوات، وtimeout ‏300 ثانية؛ مفيش Free Tier؛ تمرين بلاغ من زميلة (ملف اسمه bunny.svg بس جواه PNG ومفيش error) حله diff، ومقارنة OpenAI (output_format="svg") وOpenRouter (موديلات vector زي Recraft)، والخطوة 14 في مشروع «مساعد مذاكرة لطلاب إسلام» (خريطة مفهوم SVG)، وgoogle-genai 3.8.0</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1AFg3XWpsb0G5bySuMEl1vjGoNjwNGqh1/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1Q_HEeYolaLrr6AVU6hlHLTeS_wcYivS2/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
