@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>68</b><span>درس مرقّم<br>01–68</span></div>
+      <div><b>69</b><span>درس مرقّم<br>01–69</span></div>
       <div><b>3</b><span>دروس استثنائية</span></div>
-      <div><b>71</b><span>الإجمالي</span></div>
+      <div><b>72</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–68 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–69 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -684,7 +684,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–68</p>
+  <p>الدروس 41–69</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1123,6 +1123,24 @@
   <div class="actions">
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1kfGKV1asbwJts43jcOegsl7eyGavj_pT/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/10gaN1tD2gykkvJ7L4uJWYE4Ux98DaYGH/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
+</article>
+<article class="card" id="l69" data-search="69 Direct Upsampling direct-upsampling upscale upsampling image_config task generation_config image_size 2K 4K 8K gemini-nano-banana-3 v1beta steps output_image zip strict read_bytes Pillow size تكبير صور تكبير الصورة طباعة 4K 8K صفحات تلوين كتاب أنشطة أطفال سبورة بوستر مساعد مذاكرة print_ready النسخة المفصلة المفصّلة حوار علاء وإسلام detailed">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">69</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1LDS12MMeeJq3lFCJoS1E3YgwJ2Fn5ygR/view" target="_blank" rel="noopener noreferrer">69 · Direct Upsampling</a></h3>
+      <p class="slug">direct-upsampling</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>إزاي Nano Banana 3 <b>يكبّر نفس الصورة</b> لـ 2K/4K/8K من غير ما الرسمة تتغيّر (مش توليد من جديد ولا resize مطشّش): بتبعت الصور بس مع <code dir="ltr">image_config.task = "upscale"</code> على v1beta، وبتاخد صورة لكل دخل بنفس الترتيب، وتلف على <code dir="ltr">steps</code> بدل <code dir="ltr">output_image</code> (اللي بيجيب الأخيرة بس)</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">generation_config={"image_config": {"task": "upscale"}}, response_format={"type": "image", "image_size": "4K"}  …  zip(PAGES, images, strict=True)</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>قواعد التكبير: صور بس من 1 لـ 14 (أي نص = 400 INVALID_ARGUMENT)، من غير <code dir="ltr">aspect_ratio</code>، الـ default <code dir="ltr">"2K"</code>، و8K محتاج دخل 2K (يعني طلبين)، و4K بيكبّر 4x أو 2x حسب الدخل؛ الفاتورة 1,120 توكن لكل صورة داخلة + الخرج على المقاس الفعلي (4K ≈ $0.113)؛ <code dir="ltr">zip(..., strict=True)</code> عشان الغلط ميعديش ساكت؛ تمرين بلاغ من زميل («خلصت ✅» وملف واحد بس) حله diff؛ OpenAI وOpenRouter مفيهمش تكبير مباشر؛ الخطوة 17 في مشروع «مساعد مذاكرة لطلاب إسلام» (<code dir="ltr">print</code>)، وgoogle-genai 3.9.0 + Pillow</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1LDS12MMeeJq3lFCJoS1E3YgwJ2Fn5ygR/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/13PeOQc9myXOjWWDPHdT27CIOX6QAol4E/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
