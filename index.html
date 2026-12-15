@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>69</b><span>درس مرقّم<br>01–69</span></div>
+      <div><b>70</b><span>درس مرقّم<br>01–70</span></div>
       <div><b>3</b><span>دروس استثنائية</span></div>
-      <div><b>72</b><span>الإجمالي</span></div>
+      <div><b>73</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–69 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–70 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–69</p>
+  <p>الدروس 41–70</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1141,6 +1141,24 @@
   <div class="actions">
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1LDS12MMeeJq3lFCJoS1E3YgwJ2Fn5ygR/view" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/13PeOQc9myXOjWWDPHdT27CIOX6QAol4E/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
+</article>
+<article class="card" id="l70" data-search="70 Review مراجعة 65–69 review-svg-mask-alpha-upscale spaced review Layered SVG svg_layering Hard Mask Editing mask base_image Alpha Transparency background transparent Direct Upsampling upscale image_size pipeline recap مراجعة درس مراجعة خط إنتاج ملصق شفاف ماسك تكبير صفحة نشاط أطفال">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">70</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1NdrX13B3fAmAyKI4W0ooVV2sfwj-5mY7/view" target="_blank" rel="noopener noreferrer">70 · Review: 65–69</a></h3>
+      <p class="slug">review-svg-mask-alpha-upscale</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>تالت درس مراجعة (النسخة المفصّلة: حوار علاء وإسلام): كارت لكل درس من 65 لـ 69 (الفكرة + السطر + الفخ + اللي اتغيّر في الدوكس)، وشجرة قرار «عايز تعمل إيه في الصورة؟»، وبرنامج واحد بيجمع 3 ميزات من Nano Banana 3 على صفحة نشاط أطفال: ملصق نجمة شفاف (68) يتلزق بـ Pillow، وبعدين تصليح البلونة بماسك (67)، وبعدين تكبير 4K للطباعة (69)، وأسئلة مخلوطة وتمرين بيجمع غلطتين.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">response_format={"type": "image", "background": "transparent"}  …  input=[image_part(PAGE, "base_image"), image_part(mask_path, "mask"), …]  …  generation_config={"image_config": {"task": "upscale"}}</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>الربط نفسه: خط إنتاج خرج كل مرحلة فيه دخل اللي بعدها، فبوابة فحص بعد كل مرحلة (alpha للملصق، <code dir="ltr">outside_changes</code> بعد الماسك، المقاس بعد التكبير)، لأن الغلط الساكت (ماسك مقلوب) بينتقل للمرحلة اللي بعدها. وكمان القيمة الافتراضية للـ parameter (<code dir="ltr">role=None</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1NdrX13B3fAmAyKI4W0ooVV2sfwj-5mY7/view" target="_blank" rel="noopener noreferrer">النسخة المفصّلة (PDF)</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1J8XyIVQy8OY5wGsHwzXzm3UhPOdkiyYY/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
