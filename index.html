@@ -43,6 +43,7 @@
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
+      <button type="button" class="labs-btn" data-labs-open aria-haspopup="dialog" aria-controls="labs-modal">🧪 معامل</button>
       <a class="cta-ghost" href="https://drive.google.com/drive/folders/1uS2jNgqRksbuaqIR3dFjLEmVBUM6YXuP" target="_blank" rel="noopener noreferrer">مجلد AI Docs Lessons على Drive</a>
     </div>
   </div>
@@ -1208,6 +1209,21 @@
     <p><a href="https://github.com/eslammohamed-1/ai-lessons-index" target="_blank" rel="noopener">الكود على GitHub</a></p>
   </div>
 </footer>
+
+<!-- معامل: نافذة المعامل. القائمة نفسها في assets/labs.js -->
+<div class="labs-overlay" id="labs-modal" hidden>
+  <div class="labs-dialog" role="dialog" aria-modal="true" aria-labelledby="labs-title">
+    <div class="labs-head">
+      <div>
+        <h2 id="labs-title">🧪 <span class="grad">المعامل</span></h2>
+        <p>معامل تفاعلية تفتحها وتجرّب فيها بنفسك. كل معمل بيفتح في تاب جديد.</p>
+      </div>
+      <button type="button" class="labs-close" data-labs-close aria-label="اقفل نافذة المعامل">×</button>
+    </div>
+    <div class="labs-list" id="labs-list"></div>
+  </div>
+</div>
+<script src="assets/labs.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
