@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>70</b><span>درس مرقّم<br>01–70</span></div>
+      <div><b>71</b><span>درس مرقّم<br>01–71</span></div>
       <div><b>4</b><span>دروس استثنائية</span></div>
-      <div><b>74</b><span>الإجمالي</span></div>
+      <div><b>75</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–70 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–71 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–70</p>
+  <p>الدروس 41–71</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1159,6 +1159,24 @@
   <div class="actions">
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1NdrX13B3fAmAyKI4W0ooVV2sfwj-5mY7/view" target="_blank" rel="noopener noreferrer">النسخة المفصّلة (PDF)</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1J8XyIVQy8OY5wGsHwzXzm3UhPOdkiyYY/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+  </div>
+</article>
+<article class="card" id="l71" data-search="71 Object Segmentation object-segmentation قص cutout segmentation visual markup علامة حمرا red box Image 1 Image 2 clean original background transparent RGBA PNG ملصق شفاف canvas-aligned centered gemini-nano-banana-3 v1beta ImageDraw rectangle generator expression sum get_flattened_data كتاب أنشطة قطط">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">71</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1ArQdQ5qOtxnt7E-7F0KBNsJLMrosgoAW/view" target="_blank" rel="noopener noreferrer">71 · Object Segmentation</a></h3>
+      <p class="slug">object-segmentation</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>قص حاجة واحدة من الصورة لملصق PNG شفاف بـ Nano Banana 3 (النسخة المفصّلة: حوار علاء وإسلام): وصف محدد للهدف + خلفية شفافة + مكانها (في مكانها ولا في النص)، ولما الحاجات شبه بعض (3 قطط في صفحة نشاط) مربع أحمر عريض على <b>نسخة</b> من الصورة، والأصل النضيف يتبعت Image 1 والمعلّمة Image 2، وبعدين نعدّ البكسلات الحمرا في الملصق ونتأكد إنها صفر.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">input=[png_block(CLEAN), png_block(MARKED), {"type": "text", "text": ASK}], response_format={"type": "image", "background": "transparent", "mime_type": "image/png"}</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>الـ visual markup بأصل نضيف أول (عشان الأحمر ميسيحش على الحواف)، والقص كذا حاجة في طلب واحد بالترتيب، و<code dir="ltr">ImageDraw.rectangle</code> والـ generator expression مع <code dir="ltr">sum()</code>، و<code dir="ltr">get_flattened_data()</code> بدل <code dir="ltr">getdata()</code> اللي اتعمله deprecated في Pillow، و<code dir="ltr">google-genai 3.10.0</code>.</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1ArQdQ5qOtxnt7E-7F0KBNsJLMrosgoAW/view" target="_blank" rel="noopener noreferrer">النسخة المفصّلة (PDF)</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1fnTYHaa0v2QH1yhUd54owJVGb2iUFOGQ/view" target="_blank" rel="noopener noreferrer">ملف الكود</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
