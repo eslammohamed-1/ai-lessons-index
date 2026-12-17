@@ -10,6 +10,7 @@ window.LABS = [
   { title: "معمل Gemini TTS التفاعلي", desc: "١٢ قسم بحوار إسلام وعلاء من أساسيات الصوت لحد Gemini TTS، بمعامل صوت وتجارب حية ومصنع كود وعيادة تشخيص واختبار في الآخر.", url: "labs/gemini-tts/" },
   { title: "معمل Function Calling التفاعلي", desc: "١٢ قسم بحوار إسلام وعلاء: إزاي الموديل يطلب دالة وكودك ينفّذها، بمخطط المشروع وحكاية المطعم ومحاكي اللفتين وكود Python وJavaScript ومصنع كود وعيادة تشخيص.", url: "labs/function-calling/" },
   { title: "معمل Structured Outputs التفاعلي", desc: "١٢ قسم بحوار إسلام وعلاء: من إيميل العميل لتذكرة JSON بشكل مضمون عن طريق response_format، بفورم Pydantic وZod ومصنع كود وعيادة تشخيص وبلاغ هبة.", url: "labs/structured-outputs/" },
+  { title: "معمل AWS Storage & Compute التفاعلي", desc: "١٣ قسم بحوار إسلام وعلاء من رحلة المبتدئ: تجهيز حساب AWS بأمان، S3 وEBS وEFS والأرشفة، من EC2 للـ Pod وLambda، ومنصة ملفات تعليمية بطابور SQS، وأعطال تشخّصها واختبر نفسك.", url: "labs/aws-storage-compute/" },
 ];
 
 (function () {
