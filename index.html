@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>77</b><span>درس مرقّم<br>01–77</span></div>
+      <div><b>78</b><span>درس مرقّم<br>01–78</span></div>
       <div><b>5</b><span>دروس استثنائية</span></div>
-      <div><b>82</b><span>الإجمالي</span></div>
+      <div><b>83</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–77 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–78 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–77</p>
+  <p>الدروس 41–78</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1289,6 +1289,22 @@
     <a class="btn btn-code" href="https://drive.google.com/file/d/1NUebx_zBgBCc66be2kyQV8MIomd5_XIm/view" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
+  <article class="card" id="l78" data-search="78 Iterative Song Stem Editing Lyria 4 song-stem-editing lyria-4 v1beta previous_interaction_id inpaint outpaint stem vocals karaoke wav mp3 instrumental prohibited_content SynthID C2PA">
+    <div class="card-head">
+      <span class="num" aria-hidden="true">78</span>
+      <div class="titles">
+        <h3><a class="title-link" href="https://drive.google.com/file/d/1eRrfl_gXA_bta1Qb5BPMvlnW9G9tBaMy/view" target="_blank" rel="noopener noreferrer">Iterative Song &amp; Stem Editing (Lyria 4)</a></h3>
+        <p class="slug">song-stem-editing</p>
+      </div>
+    </div>
+    <p class="hook">استوديو تعديل الأغاني والطبقات الصوتية (Stems) على جولات متعددة بـ lyria-4: تعديل موضعي Inpainting، تمديد، وكاريوكي 48 kHz WAV من غير ما تبدأ من الصفر.</p>
+    <dl class="meta">
+      <div><dt>التقنية</dt><dd>Interactions API (<code dir="ltr">v1beta</code> + <code dir="ltr">timeout=300_000</code>) · <code dir="ltr">lyria-4</code> (Paid Tier · $0.10/طلب)</dd></div>
+      <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.interactions.create(model=&quot;lyria-4&quot;, previous_interaction_id=turn1.id, response_format={&quot;type&quot;: &quot;audio&quot;, &quot;mime_type&quot;: &quot;audio/wav&quot;})</code></dd></div>
+      <div><dt>الجديد فيه</dt><dd>تعديل مقطع زمني أو طبقة واحدة (Stem) في كل جولة بـ <code dir="ltr">previous_interaction_id</code>، ومرجع موسيقي صافي inline (بدون غُنا وإلا <code dir="ltr">400 prohibited_content</code>)</dd></div>
+    </dl>
+    <div class="actions"><a class="btn btn-pdf" href="https://drive.google.com/file/d/1eRrfl_gXA_bta1Qb5BPMvlnW9G9tBaMy/view" target="_blank" rel="noopener noreferrer">فتح PDF</a><a class="btn btn-code" href="https://drive.google.com/file/d/1m1WYScJavku9ECEyJ0TupPtzBE-gqjYd/view" target="_blank" rel="noopener noreferrer">الكود .py</a></div>
+  </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
 
   </div>
