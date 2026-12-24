@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>87</b><span>درس مرقّم<br>01–87</span></div>
+      <div><b>88</b><span>درس مرقّم<br>01–88</span></div>
       <div><b>5</b><span>دروس استثنائية</span></div>
-      <div><b>92</b><span>الإجمالي</span></div>
+      <div><b>93</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–87 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–88 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–87</p>
+  <p>الدروس 41–88</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1472,6 +1472,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1uJ_h4YYIBEP8u9ClRoa64-t9dekfcEHE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1ysdsbD4dIZwIeCL_8Sabm5uMlEdSXt7h/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1tT7jIbAbG8tDKWeFMGiWA-TI0qHBXwGg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l88" data-search="88 Thought Signatures Stateless Reasoning thought-signatures gemini-helium store false thought step signature summary model_dump exclude_none copy deepcopy base64 validate dataclass frozen slots SSE thought_signature encrypted_content reasoning_details OpenAI OpenRouter توقيعات التفكير والوضع عديم الحالة">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">88</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1mmT1-5bhMVfsRZBAj2O3oXV8EVUbmAfR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">88 · Thought Signatures &amp; Stateless Reasoning (توقيعات التفكير والوضع عديم الحالة)</a></h3>
+      <p class="slug">thought-signatures</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>إزاي تشغّل محادثات وأدوات بخصوصية كاملة (<code dir="ltr">store=False</code> بدون تخزين 55 يوم في Request Logs) على <code dir="ltr">gemini-helium</code> من غير ما الموديل يفقد حبل أفكاره: حفظ وإعادة إرسال خطوات <code dir="ltr">thought</code> بتوقيعها المشفّر <code dir="ltr">signature</code> بالملّي</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.interactions.create(model="gemini-helium", store=False, input=copy.deepcopy(history))</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>خطوة <code dir="ltr">thought</code> المستقلة في Interactions API، تفريغ الخطوات بـ <code dir="ltr">model_dump(exclude_none=True)</code>، فحص Base64 بـ <code dir="ltr">validate=True</code>، تحمّل <code dir="ltr">summary</code> الفاضي، <code dir="ltr">thought_signature</code> في آخر دلتا بـ SSE، مقارنة OpenAI (<code dir="ltr">encrypted_content</code> التلقائي) وOpenRouter (<code dir="ltr">reasoning_details</code>)، والخطوة 36 (<code dir="ltr">step36_stateless_thought_loop.py</code>)</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1mmT1-5bhMVfsRZBAj2O3oXV8EVUbmAfR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1B2EiN5f3WdtgvEOJAnMqZ2TrM-KEcIQl/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1K3iinxVK75BjRXvs8vr8Xpc1ENyS_tLV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
