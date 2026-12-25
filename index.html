@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>91</b><span>درس مرقّم<br>01–91</span></div>
+      <div><b>92</b><span>درس مرقّم<br>01–92</span></div>
       <div><b>5</b><span>دروس استثنائية</span></div>
-      <div><b>96</b><span>الإجمالي</span></div>
+      <div><b>97</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–91 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–92 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–91</p>
+  <p>الدروس 41–92</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1548,6 +1548,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1Kz4zJvpD2UkRx5E6cIqZZKNU3Sg-foS6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1z06eocXmq7KVRrQc-pvjMw9ZQqfkR8OU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1iw8qiA2xttZmetXHqt2I5Xis0FRwW8HN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l92" data-search="92 multimodal-embeddings Multimodal Embeddings gemini-embedding-2 Part.from_bytes Content truncated output_dimensionality 768 PNG JPEG PDF OCR MP3 WAV MP4 video 32 frames average_unit math.hypot OpenAI OpenRouter بحث متعدد الوسائط صور صوت فيديو">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">92</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1U_wY0CiGUbWPdYHzX101SoCD1hdJLoko/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">92 · Multimodal Embeddings (مساحة بحث واحدة للنص والصورة والـ PDF والصوت والفيديو)</a></h3>
+      <p class="slug">multimodal-embeddings</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>فهرسة وبحث متعدد الوسائط بـ <code dir="ltr">gemini-embedding-2</code> في مساحة <code dir="ltr">768</code> بُعد واحدة: إرسال الصور والـ PDF (258 visual token/صفحة + OCR إجباري، صفحة واحدة أفضل جودة) والصوت (≤180ث) والفيديو (≤120ث / 32 فريم، الصوت غير معالَج!) عبر <code dir="ltr">types.Part.from_bytes</code>، والتفريق بين التجميع (<code dir="ltr">[cap, part]</code>) والفصل (<code dir="ltr">[types.Content, ...]</code>) ومتوسط البوست (<code dir="ltr">average_unit</code>).</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.models.embed_content(model="gemini-embedding-2", contents=[cap, types.Part.from_bytes(...)], config=types.EmbedContentConfig(output_dimensionality=768))</code> (بدون task prefix على الدخل الـ multimodal، مع فحص <code dir="ltr">res.truncated</code>)</dd></div>
+    <div><dt>الجديد فيه</dt><dd>القواعد الأربعة الحرجة للـ Multimodal Embeddings (بدون prefix على الـ multimodal، القص الصامت فوق 8,192 token، تجاهُل الصوت في الفيديو، وتقطيع الـ PDF صفحة/ملف)، مقارنة لايف مع OpenAI (نص فقط) وOpenRouter (12 موديل multimodal منها <code dir="ltr">google/gemini-embedding-2</code>)، والخطوة 40 في المشروع (<code dir="ltr">step40_multimodal_index.py</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1U_wY0CiGUbWPdYHzX101SoCD1hdJLoko/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1pMyn_eM0C-iz2tPsReppcRGfNa4MVOWn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1mboFFvnQ7e1GkRcgn_Tsjp2fgmRG8olg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
