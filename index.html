@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>92</b><span>درس مرقّم<br>01–92</span></div>
+      <div><b>93</b><span>درس مرقّم<br>01–93</span></div>
       <div><b>6</b><span>دروس استثنائية</span></div>
-      <div><b>98</b><span>الإجمالي</span></div>
+      <div><b>99</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–92 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–93 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–92</p>
+  <p>الدروس 41–93</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1567,6 +1567,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1U_wY0CiGUbWPdYHzX101SoCD1hdJLoko/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1pMyn_eM0C-iz2tPsReppcRGfNa4MVOWn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1mboFFvnQ7e1GkRcgn_Tsjp2fgmRG8olg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l93" data-search="93 image-search-grounding Google Image Search Grounding gemini-nano-banana-3 search_types web_search image_search search_suggestions url_citation image_url Nano Banana 3 بحث الصور توثيق بصري معبد حتشبسوت شرائح تاريخ html.escape urlsplit dict.fromkeys">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">93</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/15jFnILF_1xT91oJJy55oFNKvIEYCgAqA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">93 · Google Image Search Grounding (توليد الصور الموثّق بصريًا)</a></h3>
+      <p class="slug">image-search-grounding</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>خلي <code>gemini-nano-banana-3</code> يجيب صور مرجعية حقيقية من Google Image Search كسياق بصري قبل ما يرسم شرائح التاريخ والفلسفة، مع حفظ صفحة المصادر و<code>search_suggestions</code> الإجباري.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">tools=[{"type": "google_search", "search_types": ["web_search", "image_search"]}]</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>الفرق بين <code>google_search</code> النصي و<code>search_types</code> البصري، فحص <code>step.search_type</code> و<code>image_url</code>، تعقيم الإسناد بـ<code>urlsplit</code> و<code>html.escape</code>، فاتورة 5,000 مجاني ثم $14/1k بدون رسوم input tokens، ومقارنة OpenAI/OpenRouter وخطوة 41 (<code>step41_grounded_slide.py</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/15jFnILF_1xT91oJJy55oFNKvIEYCgAqA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1g4YOl38WWx-cJtsk0SrzqQcdUma4uf5x/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1Z7cvl8BLkTfx0FG2Qzjuu6jzT3QCI8o3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
