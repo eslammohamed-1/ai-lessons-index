@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>95</b><span>درس مرقّم<br>01–95</span></div>
+      <div><b>96</b><span>درس مرقّم<br>01–96</span></div>
       <div><b>6</b><span>دروس استثنائية</span></div>
-      <div><b>101</b><span>الإجمالي</span></div>
+      <div><b>102</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–95 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–96 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–95</p>
+  <p>الدروس 41–96</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1624,6 +1624,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1RZN7TPtR3A5F5qyRU7XcF9zLT9wdGtAM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1yXmD1VvYoEh8A_pp_-qI93Nkud_ZJOn2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1nnjchgrb-xylT59F4Q_ZZIAWPSH3Vky6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l96" data-search="96 first-last-frame-interpolation First and Last Frame Interpolation gemini-omni-1.2-flash interactions output_video response_format duration store first frame last frame interpolation seed_to_seedling انتقال بين أول وآخر فريم فيديو">
+  <div class="top">
+    <span class="num" aria-hidden="true">96</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1wKnmVWWKrWVKBqBEUhc0Vpyzn_-WZ58g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">96 · First and Last Frame Interpolation (انتقال من رسمة البداية لرسمة النهاية)</a></h3>
+      <p class="slug">first-last-frame-interpolation</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>فيديو انتقال بين صورتين على <code>gemini-omni-1.2-flash</code>: صورة البداية أول عنصر صورة في <code>input</code>، وصورة النهاية بعدها، والمدة نص زي <code>"8s"</code> من 3 لـ 10 ثواني، وبعدين <code>output_video.data</code> بيتفك من base64 ويتكتب mp4.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.interactions.create(model="gemini-omni-1.2-flash", input=[image_block(FIRST_FRAME), image_block(LAST_FRAME), {"type": "text", "text": PROMPT}], response_format={"type": "video", "duration": f"{SECONDS}s"}, store=False)</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>ترتيب الصورتين جوه القايمة، حد المدة 3–10 قبل الطلب المدفوع، <code>sys.argv</code> و<code>int</code> و<code>Path.exists</code>، <code>store=False</code> مقابل <code>delivery="uri"</code>، مقارنة OpenAI (الفيديو اتقفل) وOpenRouter <code>frame_type</code>، وخطوة 44 (<code>step44_seed_transition.py</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1wKnmVWWKrWVKBqBEUhc0Vpyzn_-WZ58g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1KnwZB-o3jC5PeX8_GoxAlcyCya_Ru1U_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1G9YkWSGu4hA0n1zneKASA3Ibnk8EdWwQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
