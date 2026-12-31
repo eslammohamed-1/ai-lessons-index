@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>103</b><span>درس مرقّم<br>01–103</span></div>
+      <div><b>104</b><span>درس مرقّم<br>01–104</span></div>
       <div><b>6</b><span>دروس استثنائية</span></div>
-      <div><b>109</b><span>الإجمالي</span></div>
+      <div><b>110</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–103 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–104 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–103</p>
+  <p>الدروس 41–104</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1776,6 +1776,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1t-Haq99o0XIYG6FCi_h9i6N4s9wCwlnF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1KbGuGnVa_8rDb1ZQSe2CfOasNq2jKys_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1nvxixY86Ua3FcYitHF9v_87yR-AfDaqD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l104" data-search="104 subject-reference-video Subject Reference gemini-omni-1.2-flash Omni Interactions API reference images صور مرجعية شخصيات ثابتة store=False 9:16 فيديو كرتون كتب أنشطة الأطفال سمسم نونو">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">104</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1GFC9XPZ-dAH9iNFgm2ToTAPAtWA8r2Y8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">104 · Subject Reference (نفس الشخصيات في كل لقطة)</a></h3>
+      <p class="slug">subject-reference-video</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>صور مرجعية لشخصياتك مع كل طلب لـ <code>gemini-omni-1.2-flash</code> عشان تفضل بنفس الشكل واللبس في كل لقطة فيديو. المثال: مقدمة فيديو لكتاب أنشطة الأطفال بشخصيتين كرتون (سمسم ونونو) في لقطتين.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.interactions.create(model=MODEL, input=refs + [{"type": "text", "text": prompt}], response_format={"type": "video", "duration": "8s", "aspect_ratio": "9:16"}, store=False)</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>لحد 6 صور مرجعية في الطلب (3 لكل شخصية، وشخصيتين بالكتير)، مين مين بالكلام بدل علامات <code>&lt;IMAGE_REF_0&gt;</code> القديمة، نفس المراجع مع كل لقطة لأن <code>store=False</code>، اسم ملف جديد لكل لقطة، التكلفة (≈ $0.07 للثانية 720p، Paid Tier بس)، مقارنة OpenAI (Sora اتقفل) وOpenRouter (<code>input_references</code>)، وخطوة 52 (<code>step52_mascot_shots.py</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1GFC9XPZ-dAH9iNFgm2ToTAPAtWA8r2Y8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1aur4I0Ds59yhRGSd0P9Kq2D0NkX9LvIg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1KogIZJkcSMn-qG6xdcmCur5ZEsHLvqxK/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
