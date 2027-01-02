@@ -37,9 +37,9 @@
     <h1>فهرس <span class="grad">الدروس</span></h1>
     <p class="lead">كل دروس السلسلة في مكان واحد: دوس على العنوان أو على زر الـ PDF، وتحت كل درس شرح قصير، السطر اللي بتستخدمه في الكود، وإيه الخاصية الجديدة فيه.</p>
     <div class="stats">
-      <div><b>107</b><span>درس مرقّم<br>01–107</span></div>
+      <div><b>108</b><span>درس مرقّم<br>01–108</span></div>
       <div><b>6</b><span>دروس استثنائية</span></div>
-      <div><b>113</b><span>الإجمالي</span></div>
+      <div><b>114</b><span>الإجمالي</span></div>
     </div>
     <div class="hero-links">
       <a class="cta" href="#g-basics">ابدأ من الدرس الأول <span aria-hidden="true">↓</span></a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <label class="visually-hidden" for="q" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">دور على درس</label>
     <input autocomplete="off" id="q" placeholder="دور باسم الدرس، أو الخاصية، أو رقم الدرس…" type="search">
-    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–107 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
+    <nav aria-label="أقسام الفهرس" class="toc"><a href="#g-basics">01–10 · الأساسيات والأدوات</a><a href="#g-media">11–20 · التوليد والإدارة</a><a href="#g-search">21–30 · البحث والـ Live والوكلاء</a><a href="#g-audio">31–40 · الصوت والموسيقى والإعدادات</a><a href="#g-advanced">41–108 · الـ Realtime والوكلاء المتقدمة</a><a href="#g-special">دروس استثنائية</a></nav>
     <p class="status" id="status"></p>
   </div>
 </div>
@@ -685,7 +685,7 @@
 </section>
 <section class="group" id="g-advanced">
   <h2>الـ Realtime والوكلاء المتقدمة</h2>
-  <p>الدروس 41–107</p>
+  <p>الدروس 41–108</p>
   <div class="cards">
 <article class="card" id="l41" data-search="41 Live Translate live-translate مترجم فوري في الكود: الصوت داخل بلغة، وطالع بلغة تانية وهو لسه بيتكلم ليه «فرّغ وترجم واقرا» بطيء، وإزاي المترجم الفوري بيشتغل كـ stream" data-group="">
   <div class="card-top">
@@ -1852,6 +1852,25 @@
     <a class="btn btn-pdf" href="https://drive.google.com/file/d/1YyQXuR4Yful3A4LLKXd2drx0JCM5TwnP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/1A3aQ70VPhq_SBTs7elLk6wgGAPYMgsm-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
     <a class="btn btn-code" href="https://drive.google.com/file/d/18a9FOSn1l7KFYnbYL90PQ89qhgkouI_F/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
+  </div>
+</article>
+<article class="card" id="l108" data-search="108 interleaved-image-streaming Interleaved Image Streaming Nano Banana 3 gemini-nano-banana-3 stream قصة مصوّرة رسومات تلوين كتاب أطفال نص وصور">
+  <div class="card-top">
+    <span class="num" aria-hidden="true">108</span>
+    <div class="head">
+      <h3><a class="title-link" href="https://drive.google.com/file/d/1sZuHpYVvrlxwMsGQus1ywbMDXzvvOWMS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">108 · Interleaved Image Streaming (قصة أطفال مصوّرة على دفعات)</a></h3>
+      <p class="slug">interleaved-image-streaming</p>
+    </div>
+  </div>
+  <dl>
+    <div><dt>الدرس بيشرح إيه</dt><dd>طلب واحد لـ Nano Banana 3 بيرجّع فقرات ورسومات تلوين متداخلين على دفعات (stream). المثال: قصة لسمسم بتتحفظ بالترتيب في صفحة HTML.</dd></div>
+    <div><dt>تستخدمه إزاي</dt><dd><code dir="ltr">client.interactions.create(model="gemini-nano-banana-3", input=prompt, response_format=[{"type": "text"}, {"type": "image", "mime_type": "image/png"}], stream=True)</code></dd></div>
+    <div><dt>الجديد فيه</dt><dd>قراءة أحداث text وimage، ضم القطع بالترتيب، طلب PNG بنسبة 3:4، الحفظ بس بعد completed، مقارنة OpenAI وOpenRouter، وخطوة 56 (<code>step56_story_stream.py</code>).</dd></div>
+  </dl>
+  <div class="actions">
+    <a class="btn btn-pdf" href="https://drive.google.com/file/d/1sZuHpYVvrlxwMsGQus1ywbMDXzvvOWMS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">الـ PDF على Drive</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1IqAIUjsm-3Ujdz_YxZKhGcMYdkGor8rJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ملف الكود</a>
+    <a class="btn btn-code" href="https://drive.google.com/file/d/1ziRLQp6QSjPKp8hkBRz_6VqHFHvBy5xx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">كارت الموبايل</a>
   </div>
 </article>
 <!-- ROUTINE: insert the next numbered lesson card here (l63, l64, …) just above this comment. Then bump the counts documented in README.md. -->
